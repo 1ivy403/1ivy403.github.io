@@ -63,9 +63,10 @@ test('首屏按姓名导航、圆形头像、角色、主张、入口、成果�
   assert.match(css, /\.proof-item:nth-child\(4\)[\s\S]*?var\(--green\)/);
 });
 
-test('作品严格按问小鲸、搜救犬、Mochi 排列', () => {
+test('作品严格按问小鲸、人才网、搜救犬、Mochi 排列', () => {
   const projects = [
     'data-project="wenxiaojing"',
+    'data-project="talent"',
     'data-project="rescue"',
     'data-project="mochi"',
   ];
@@ -81,7 +82,7 @@ test('作品严格按问小鲸、搜救犬、Mochi 排列', () => {
 });
 
 test('项目文案呈现问题判断、方案选择和验证闭环，且不含未获履历支持的表述', () => {
-  const wenxiaojing = html.match(/<article[^>]*data-project="wenxiaojing"[\s\S]*?<article class="project-card project-rescue"/)?.[0] ?? '';
+  const wenxiaojing = html.match(/<article[^>]*data-project="wenxiaojing"[\s\S]*?<\/article>/)?.[0] ?? '';
   assert.match(wenxiaojing, /课程完课率低/);
   assert.match(wenxiaojing, /运营长期重复低质量答疑、学习者缺乏及时有效卡点引导/);
   for (const step of ['分层教学策略', '结构化输出约束', '多轮教学闭环', 'P0\/P1 评测回归']) {
@@ -257,4 +258,20 @@ test('交互契约覆盖菜单和导航', () => {
   }
   assert.match(css, /focus-visible/);
   assert.match(css, /prefers-reduced-motion/);
+});
+
+test('人才网作品展示平台建设与推荐机制，并从当前状态和履历直达', async () => {
+  const card = html.match(/<article id="project-talent"[^>]*>[\s\S]*?<\/article>/)?.[0] ?? '';
+  assert.match(card, /Datawhale 人才网/);
+  assert.match(card, /帮我推荐/);
+  assert.match(card, /开源贡献/);
+  assert.match(card, /48 家[\s\S]*233 条/);
+  assert.match(card, /href="https:\/\/talent\.datawhale\.cn\/"[\s\S]*target="_blank"[\s\S]*rel="noreferrer"/);
+  for (const section of ['status', 'career']) {
+    const part = html.split('id="' + section + '"')[1].split('</section>')[0];
+    assert.match(part, /href="#project-talent"/);
+  }
+  const paths = [...card.matchAll(/src="(assets\/talent\/[^"]+)"/g)].map(m => m[1]);
+  assert.equal(paths.length, 2);
+  for (const path of paths) assert.ok((await readFile(resolve(root, path))).length > 0);
 });
