@@ -272,6 +272,8 @@ test('人才网作品展示平台建设与推荐机制，并从当前状态和�
     assert.match(part, /href="#project-talent"/);
   }
   const paths = [...card.matchAll(/src="(assets\/talent\/[^"]+)"/g)].map(m => m[1]);
-  assert.equal(paths.length, 2);
+  assert.deepEqual(paths, ['assets/talent/homepage.png']);
+  assert.doesNotMatch(card, /open-day\.webp|whale\.png|talent-intent/);
+  assert.match(card, /<a[^>]*class="project-visual talent-visual"[^>]*href="https:\/\/talent\.datawhale\.cn\/"[^>]*>\s*<img/);
   for (const path of paths) assert.ok((await readFile(resolve(root, path))).length > 0);
 });

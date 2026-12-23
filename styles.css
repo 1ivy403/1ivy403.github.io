@@ -690,81 +690,27 @@ a,
 }
 
 .talent-visual {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 48px 8% 40px;
+  display: grid;
+  place-items: center;
+  padding: 32px 24px;
   background-color: var(--green);
   background-image: radial-gradient(#17171724 1px, transparent 1px);
   background-size: 16px 16px;
 }
 
-.talent-photo,
-.talent-intent {
-  position: relative;
+/* The public site centers its 480px homepage in a 720px viewport. */
+.talent-visual img {
+  width: min(100%, 302px);
+  height: auto;
+  aspect-ratio: 480 / 941;
+  object-fit: cover;
   border: var(--line);
-  background: var(--surface);
+  border-radius: 14px;
   box-shadow: var(--shadow);
 }
 
-.talent-photo {
-  width: min(100%, 495px);
-  margin: 0 auto;
-  padding: 10px;
-  transform: rotate(-3deg);
-}
-
-.talent-photo img {
-  width: 100%;
-  height: auto;
-}
-
-.talent-photo figcaption {
-  position: absolute;
-  top: -17px;
-  left: 6%;
-  padding: 5px 11px;
-  border: var(--line);
-  background: var(--yellow);
-  font-size: clamp(11px, 1.1vw, 14px);
-  font-weight: 850;
-}
-
-.talent-intent {
-  display: flex;
-  align-items: center;
-  gap: 5%;
-  width: min(100%, 340px);
-  margin: -24px 0 0 auto;
-  padding: 16px;
-  border-radius: 14px;
-  transform: rotate(3deg);
-  font-size: 13px;
-}
-
-.talent-intent img {
-  width: 38%;
-  height: auto;
-}
-
-.talent-intent strong {
-  display: block;
-  font-size: 21px;
-}
-
-.talent-choices {
-  display: flex;
-  gap: 5px;
-  margin-top: 7px;
-}
-
-.talent-choices span {
-  padding: 2px 7px;
-  border: 1px solid var(--ink);
-  border-radius: 4px;
-  background: #e3f2ff;
-  font-size: 12px;
-  white-space: nowrap;
+.talent-visual:focus-visible {
+  outline-offset: -6px;
 }
 
 .talent-jump {
@@ -1761,22 +1707,12 @@ a,
   }
 
   .talent-visual {
-    padding: 40px 7% 30px;
+    padding: 24px 18px;
   }
 
-  .talent-intent {
-    width: min(95%, 275px);
-    margin-top: -14px;
-    padding: 10px;
+  .talent-visual img {
+    width: min(100%, 265px);
     box-shadow: var(--shadow-small);
-  }
-
-  .talent-intent img {
-    width: 32%;
-  }
-
-  .talent-choices span {
-    padding-inline: 5px;
   }
 
   .visual-main {
